@@ -90,6 +90,13 @@ code,kbd{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;backgrou
 </ul>
 <p>After installing, rescan plugins in your host.</p>
 
+<h2>About and updates</h2>
+<p>The About &amp; Support window has two buttons for updates and the source code.</p>
+<ul>
+<li><b>Open Studio 87 Gear Updater:</b> opens Studio 87 Gear Updater to check this plugin for updates. Nothing is sent anywhere. If it is not installed, the GitHub page opens instead and a one-line note tells you so.</li>
+<li><b>Open on GitHub:</b> opens this plugin's home page on GitHub in your browser. Nothing is sent by the plugin.</li>
+</ul>
+<p>Get Studio 87 Gear Updater from <a href="https://github.com/SpeakingColors/gearupdater/releases">github.com/SpeakingColors/gearupdater/releases</a>.</p>
 <h2>Licence and thanks</h2>
 <p>AGPL-3.0-or-later. Built with JUCE (AGPLv3). Fonts: Barlow Condensed and JetBrains Mono, SIL Open Font Licence 1.1. Source: <a href="https://github.com/SpeakingColors/multipawcompressor">github.com/SpeakingColors/multipawcompressor</a>.</p>
 </main></body></html>
