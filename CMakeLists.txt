@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 # The release workflow passes the tag as MP_VERSION so menu, installer and release agree.
-set(MP_VERSION "0.1.0" CACHE STRING "Plugin version")
+set(MP_VERSION "0.1.2" CACHE STRING "Plugin version")
 project(MultiPawCompressor VERSION ${MP_VERSION})
 
 set(CMAKE_CXX_STANDARD 17)
@@ -30,11 +30,15 @@ juce_add_binary_data(MultiPawAssets SOURCES
     assets/fonts/JetBrainsMono-Regular.ttf)
 set_target_properties(MultiPawAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+set(S87_FORMATS VST3)
+if(UNIX AND NOT APPLE)
+    list(APPEND S87_FORMATS Standalone)      # the app the Linux installer adds to the menu
+endif()
 juce_add_plugin(MultiPawCompressor
     COMPANY_NAME "Studio 87"
     PLUGIN_MANUFACTURER_CODE Stu8
     PLUGIN_CODE MPaw
-    FORMATS VST3
+    FORMATS ${S87_FORMATS}
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
