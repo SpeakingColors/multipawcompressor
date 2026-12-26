@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 # The release workflow passes the tag as MP_VERSION so menu, installer and release agree.
-set(MP_VERSION "0.1.2" CACHE STRING "Plugin version")
+set(MP_VERSION "0.1.3" CACHE STRING "Plugin version")
 project(MultiPawCompressor VERSION ${MP_VERSION})
 
 set(CMAKE_CXX_STANDARD 17)
@@ -35,6 +35,7 @@ if(UNIX AND NOT APPLE)
     list(APPEND S87_FORMATS Standalone)      # the app the Linux installer adds to the menu
 endif()
 juce_add_plugin(MultiPawCompressor
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/multipaw-512.png" ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/multipaw-256.png"
     COMPANY_NAME "Studio 87"
     PLUGIN_MANUFACTURER_CODE Stu8
     PLUGIN_CODE MPaw

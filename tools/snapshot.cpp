@@ -14,7 +14,7 @@ int main (int argc, char** argv)
     if (argc > 4) proc.setSetting (setting::look, juce::String (argv[4]));
     std::unique_ptr<juce::AudioProcessorEditor> ed (proc.createEditor());
     const double sc = argc > 3 ? juce::String (argv[3]).getDoubleValue() : 1.0;
-    ed->setSize (juce::roundToInt (1280 * sc), juce::roundToInt (680 * sc));
+    ed->setSize (juce::roundToInt (1280 * sc), juce::roundToInt (656 * sc));
     const int frames = argc > 5 ? juce::String (argv[5]).getIntValue() : 60;
     juce::AudioBuffer<float> buf (2, 512);
     juce::MidiBuffer midi;

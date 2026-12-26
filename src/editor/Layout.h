@@ -7,7 +7,7 @@ struct Txt { const char* s; Rc r; float fs; int fw; bool mono, italic; float ls;
 struct Ctl { int kind; const char* pid; int idx; Rc r; const char* tip; const char* label; Rc labR, valR, knobR; unsigned color; const char* text; const char* cls; const char* opts; int off; };
 struct Cv { int id; Rc r; const char* tip; const char* cls; int band; };
 struct Oth { const char* tag; const char* id; const char* text; Rc r; const char* tip; const char* cls; int band; };
-constexpr int W = 1280, H = 720, RIG = 40;   // the preview rig strip (40 px) is not part of the plugin
+constexpr int W = 1280, H = 696, RIG = 40;   // the preview rig strip (40 px) is not part of the plugin
 constexpr int NB = 4;
 inline constexpr Rc cheekL { 0, 0, 52, 720 }, cheekR { 1228, 0, 52, 720 };
 // ---- page 0

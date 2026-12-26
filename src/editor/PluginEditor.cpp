@@ -1,3 +1,4 @@
+#include "BrandHead.h"
 #include "WoodData.h"
 #include "PluginEditor.h"
 #include "Layout.h"
@@ -49,10 +50,9 @@ Image makeWood (uint32_t, bool edgeRight)
     return edgeRight ? imgL : imgR;
 }
 
-std::unique_ptr<Drawable> makeLogo()
+std::unique_ptr<Drawable> makeLogo()      // the Studio 87 cat head of this product (BrandHead.h)
 {
-    static const char* svg = R"(<svg xmlns="http://www.w3.org/2000/svg" viewBox="-232 -22 464 440"><path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="#0E0D0C" stroke="#F4EFE6" stroke-width="12" stroke-linejoin="round"/><path d="M153 164 C105 153 50 193 33 243 C88 255 144 223 153 164 Z" fill="#F4EFE6"/><path d="M-153 164 C-105 153 -50 193 -33 243 C-88 255 -144 223 -153 164 Z" fill="#F4EFE6"/></svg>)";
-    if (auto xml = XmlDocument::parse (svg)) return Drawable::createFromSVG (*xml);
+    if (auto xml = XmlDocument::parse (String::fromUTF8 (kBrandHead))) return Drawable::createFromSVG (*xml);
     return {};
 }
 
@@ -1069,14 +1069,10 @@ struct MultiPawEditor::Impl
             g.setFont (f); g.setColour (argb (s.col)); String str = U (s.s); if (s.upper) str = str.toUpperCase();
             g.drawText (str, Rectangle<float> (s.r.x, s.r.y - 2, s.r.w + 30, s.r.h + 4), Justification::centredLeft, false);
         }
-        if (logo) logo->drawWithin (g, Rectangle<float> (62, 7, 32, 32), RectanglePlacement::centred, 1.0f);
+        if (logo) logo->drawWithin (g, Rectangle<float> (61.0f, 5.0f, 36.0f, 36.0f), RectanglePlacement::centred, 1.0f);
         for (size_t i = 0; i < items.size(); ++i) paintItem (g, items[i], (int) i);
         paintDynamicText (g);
-        // footer
-        g.setColour (t.dim); g.setFont (theme::font (FontKind::regular, 12.0f).withExtraKerningFactor (1.0f / 12.0f));
-        g.drawText (U ("Studio 87 \xc2\xb7 MultiPaw Compressor v") + JucePlugin_VersionString, Rectangle<float> (64, 696 - layout::RIG, 500, 24), Justification::centredLeft, false);
-        g.drawText (U ("1280 \xc3\x97 680 px"), Rectangle<float> (1028, 696 - layout::RIG, 200, 24), Justification::centredRight, false);
-        if (toastTicks > 0) { auto r = Rectangle<float> (440, 640, 400, 26); g.setColour (Colours::black); g.fillRoundedRectangle (r, 5); g.setColour (theme::selb); g.drawRoundedRectangle (r.reduced (0.5f), 5, 1); g.setColour (t.ink); g.setFont (theme::font (FontKind::regular, 14.0f)); g.drawText (toastText, r, Justification::centred, false); }
+        if (toastTicks > 0) { auto r = Rectangle<float> (440, 618, 400, 26); g.setColour (Colours::black); g.fillRoundedRectangle (r, 5); g.setColour (theme::selb); g.drawRoundedRectangle (r.reduced (0.5f), 5, 1); g.setColour (t.ink); g.setFont (theme::font (FontKind::regular, 14.0f)); g.drawText (toastText, r, Justification::centred, false); }
         if (tips && tipText.isNotEmpty() && tipItem >= 0)
         {
             const int tw = 296; const float lh = 18.0f;
